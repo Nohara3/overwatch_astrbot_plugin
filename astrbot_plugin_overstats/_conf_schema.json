@@ -1,0 +1,109 @@
+{
+  "overstats_api_url": {
+    "description": "Overstats 后端 API 地址",
+    "type": "string",
+    "hint": "指向你自行部署的 Overstats 服务地址，例如：http://127.0.0.1:18080/api/v2。留空路径时会自动补全 /api/v2，建议完整填写。修改后重载插件生效。",
+    "obvious_hint": true,
+    "default": "http://127.0.0.1:18080/api/v2"
+  },
+  "privileged_backend_enabled": {
+    "description": "特权独立后端地址开关",
+    "type": "bool",
+    "hint": "开启后，白名单群/个人与 AstrBot 管理员的查询指令发往下方独立后端地址，与普通用户流量隔离。",
+    "default": false
+  },
+  "privileged_backend_url": {
+    "description": "特权独立后端地址",
+    "type": "string",
+    "hint": "例如：http://127.0.0.1:18082/api/v2。留空则回退主地址 overstats_api_url。",
+    "default": ""
+  },
+  "cmd_concurrency": {
+    "description": "指令并发保护（对齐单后端队列）",
+    "type": "text",
+    "hint": "JSON 格式：{\"enabled\":true,\"per_user_max\":0,\"light_max\":6}。per_user_max 默认 0（不限制普通用户个人使用次数与并发）；light_max 为发往单个后端的同时在途上限，用于匹配后端默认队列容量并减少 429 拒绝（429/summary_busy 插件会自动短退避重试）。修改后热生效。",
+    "default": "{\"enabled\":true,\"per_user_max\":0,\"light_max\":6}"
+  },
+  "direct_message_handling_enabled": {
+    "description": "直接消息处理",
+    "type": "bool",
+    "hint": "开启后可识别直接发送的战网ID、单局数字，以及纯@时返回快速指南。兼容 QQ 官方机器人与普通机器人；群聊中必须真实@机器人才会响应，防止误触发。",
+    "obvious_hint": true,
+    "default": true
+  },
+  "unmatched_cmd_guide_enabled": {
+    "description": "未匹配指令返回快速指南",
+    "type": "bool",
+    "hint": "开启后，当用户发送了本插件无法识别的指令时，自动返回快速指南并在第一行提示「X 暂时未匹配到指令」。仅用户查询指令生效，管理类指令不触发。默认关闭。",
+    "obvious_hint": true,
+    "default": false
+  },
+  "full_adaptation_nickname": {
+    "description": "全量适配昵称兜底",
+    "type": "string",
+    "hint": "全量消息适配功能的机器人昵称兜底值。当群内未通过 /全量适配开 昵称 指定昵称、且未能自动探测到机器人昵称时使用。@昵称模式：群聊中发送“@机器人昵称 指令”格式的纯文本消息即可触发对应指令。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "save_image_locally": {
+    "description": "图片是否保存本地后再发送",
+    "type": "bool",
+    "hint": "默认关闭。关闭后跳过本地落盘步骤，直接将图片 bytes 转为 base64 发送，减少磁盘 I/O。开启后将图片数据先保存到本地临时文件再发送；开启后才支持「获取图片」缓存补发与重载在途请求恢复。",
+    "obvious_hint": true,
+    "default": false
+  },
+  "image_url_upload_enabled": {
+    "description": "图片走 URL 直传（实验功能）",
+    "type": "bool",
+    "hint": "开启后，QQ 官方机器人发送图片时先把图片放到插件侧静态服务，再让 QQ 服务器按 URL 拉取转存，可突破 base64 直传的 5MB 限制并节省插件上行带宽。默认关闭；关闭时走 AstrBot 原生 base64 上传。开启前必须先配好下方「图片直传服务」的端口与公网地址，并放行防火墙。仅对 QQ 官方机器人生效，其他平台自动走原生链路。",
+    "obvious_hint": true,
+    "default": false
+  },
+  "media_url_server_host": {
+    "description": "图片直传服务监听地址",
+    "type": "string",
+    "hint": "插件侧静态图片服务的监听地址，供 QQ 服务器拉取图片用。0.0.0.0 表示所有网卡（公网必须如此），127.0.0.1 仅本机可访问（QQ 拉不到）。",
+    "default": "0.0.0.0"
+  },
+  "media_url_server_port": {
+    "description": "图片直传服务端口",
+    "type": "int",
+    "hint": "插件侧静态图片服务监听端口，需在防火墙/安全组放行（QQ 服务器要从公网访问它）。默认 18357。端口被占用时启动会失败并提示。",
+    "default": 18357
+  },
+  "media_public_base_url": {
+    "description": "图片直传服务公网地址",
+    "type": "string",
+    "hint": "形如 http://1.2.3.4:18357 或 https://img.example.com（不要带结尾斜杠）。留空则自动探测服务器出口公网 IP。QQ 服务器必须能访问该地址才能拉取图片，回环/内网地址不可用。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "media_url_ttl": {
+    "description": "图片直传链接有效期（秒）",
+    "type": "int",
+    "hint": "静态图片文件的保留时长，过期文件在下次发布时自动清理。QQ 侧拉取通常几秒内完成，默认 900 秒足够。",
+    "default": 900
+  },
+  "group_whitelist": {
+    "description": "群白名单",
+    "type": "list",
+    "items": {"type": "string"},
+    "hint": "维护模式下白名单内的群可正常使用所有功能，跳过权限拦截。注意：QQ官方机器人需填写群openid（而非群号），其他平台填对应群ID。",
+    "obvious_hint": true,
+    "default": []
+  },
+  "user_whitelist": {
+    "description": "个人白名单",
+    "type": "list",
+    "items": {"type": "string"},
+    "hint": "维护模式下白名单内的个人可正常使用所有功能，跳过权限拦截。注意：QQ官方机器人需填写个人openid（而非QQ号），其他平台填用户ID。",
+    "obvious_hint": true,
+    "default": []
+  },
+  "sqlite_db_path": {
+    "description": "后端 SQLite 数据库路径（上游 API 统计用）",
+    "type": "string",
+    "hint": "可选。填写 Overstats 后端 match_stats.sqlite3 的完整路径（如 Overstats/src/db/match_stats.sqlite3）。监控面板会读取其同级目录下的 request_metrics.sqlite3 展示上游接口统计（request_url_stats 表）；留空或文件不存在则该卡片显示不可用。",
+    "default": ""
+  }
+}
