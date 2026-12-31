@@ -277,7 +277,7 @@ def _is_valid_cached_image_file(path: str) -> bool:
         return False
     return is_valid_image_head(head)
 
-@register("overstats_full", "YourName", "Overstats 全指令 QQ 机器人插件", "2.10.0")
+@register("overstats_full", "Zzzzzzouhang、Nohara", "Overstats 全指令 QQ 机器人插件", "V0.1")
 class OverstatsPlugin(Star):
     """Overstats 全指令插件。
 

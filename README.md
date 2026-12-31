@@ -24,7 +24,7 @@
 
 ## 安装方式
 
-通过 AstrBot 管理面板 → 插件市场 → 通过 GitHub 仓库安装，或直接将本目录放入 AstrBot 的插件目录加载。
+通过 AstrBot 管理面板 → 插件市场 → 通过 GitHub 仓库安装（仓库地址：`https://github.com/Nohara3/overwatch_astrbot_plugin`），或直接将本目录放入 AstrBot 的插件目录加载。
 
 ## 插件配置项
 
